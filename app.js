@@ -104,8 +104,9 @@ function type(letter) {
     return;
   }
   text.classList.remove('miss');
+  const now = performance.now(); // read once, so the first letter is always at exactly 0
   if (race.start === null) {
-    race.start = performance.now();
+    race.start = now;
     $('say').setAttribute('aria-live', 'off'); // it changes many times a second during a race
     const mine = race;
     requestAnimationFrame(function frame() {
@@ -115,7 +116,7 @@ function type(letter) {
     });
   }
   race.letters[race.run.length].classList.add('done');
-  race.run.push(Math.round(performance.now() - race.start));
+  race.run.push(Math.round(now - race.start));
   if (finished()) finish();
 }
 
@@ -172,6 +173,23 @@ $('next').onclick = () => {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   newRace();
 };
+
+// Dark and light. Follows the device until you choose with the button.
+const root = document.documentElement;
+const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+function showTheme(theme) {
+  root.dataset.theme = theme;
+  $('theme').title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
+  $('theme').setAttribute('aria-label', $('theme').title);
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--fog').trim();
+}
+$('theme').onclick = () => {
+  saved.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  save();
+  showTheme(saved.theme);
+};
+deviceDark.addEventListener('change', () => { if (!saved.theme) showTheme(deviceDark.matches ? 'dark' : 'light'); });
+showTheme(root.dataset.theme);
 
 // Sending a challenge
 function updateLink() {

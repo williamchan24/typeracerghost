@@ -20,7 +20,7 @@ Pick a ghost to race:
 
 **Your best** appears once you have finished a passage. Best runs and your choice of ghost are saved in your browser.
 
-Press **Esc** to restart.
+Press **Esc** to restart. The button in the corner switches between dark and light mode. Until you use it, the game follows your device.
 
 ## Challenge a friend
 Finish a race, press **Challenge a friend** and send the link. They race your best run on that passage. The whole run is stored inside the link, so there is no server or database.

@@ -15,13 +15,22 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A small white ghost chasing an orange cursor along a line of text">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // Set the colours before the page is drawn, so it never flashes the wrong ones.
+    (() => {
+      let theme;
+      try { theme = JSON.parse(localStorage.getItem('type-racer-ghost')).theme; } catch { /* nothing saved */ }
+      if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" href="ghost.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=842fbec5">
+  <link rel="stylesheet" href="style.css?v=bcfb3166">
   <script type="importmap">
   { "imports": {
-    "./race.js": "./race.js?v=842fbec5",
-    "./link.js": "./link.js?v=842fbec5",
-    "./passages.js": "./passages.js?v=842fbec5"
+    "./race.js": "./race.js?v=bcfb3166",
+    "./link.js": "./link.js?v=bcfb3166",
+    "./passages.js": "./passages.js?v=bcfb3166"
   } }
   </script>
 </head>
@@ -30,6 +39,10 @@
     <header>
       <h1>Type Racer Ghost</h1>
       <p id="rival"></p>
+      <button id="theme" type="button">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/></svg>
+      </button>
     </header>
     <div class="levels" id="levels" role="group" aria-label="Choose a ghost">
       <button type="button" data-ghost="slow">Slow</button>
@@ -67,6 +80,6 @@
       </div>
     </form>
   </dialog>
-  <script type="module" src="app.js?v=842fbec5"></script>
+  <script type="module" src="app.js?v=bcfb3166"></script>
 </body>
 </html>
