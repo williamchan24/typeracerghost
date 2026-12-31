@@ -1,0 +1,6 @@
+{
+  "name": "typeracerghost",
+  "private": true,
+  "type": "module",
+  "scripts": { "stamp": "node stamp.js", "test": "node --test \"test/*.test.js\"" }
+}

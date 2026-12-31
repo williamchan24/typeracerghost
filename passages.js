@@ -1,0 +1,28 @@
+// Challenge links and saved runs refer to a passage by its key, and only fit its exact text.
+// To change a passage, delete it and add the new one under a new key.
+export const passages = {
+  train: 'The last train was nearly empty, so I took the window seat and watched the city lights slide past like slow rain.',
+  shower: 'Good ideas tend to arrive in the shower, on long walks, or five minutes after you have closed the laptop for the night.',
+  shuttle: 'She served from the left, he guessed right, and the shuttle dropped just over the net before anyone could move.',
+  coffee: 'The first coffee wakes you up, the second one makes you brave, and the third one is where the trouble starts.',
+  bug: 'It worked on my machine, it worked on yours, and then it met a real person who clicked the button twice.',
+  storm: 'The storm rolled in after lunch, knocked over every plant on the balcony, and left before anyone found an umbrella.',
+  cat: 'The cat ignored the expensive bed, circled the room twice, and fell asleep in the box it came in.',
+  map: 'We followed the map until the road ran out, then followed a goat, which turned out to be the better guide.',
+  gym: 'Leg day felt fine until the stairs the next morning, when every single step had something to say about it.',
+  moon: 'The moon was so bright that the birds got confused and started singing at three in the morning.',
+  noodles: 'He said the noodles were not that spicy, then quietly drank all of his water and most of mine.',
+  library: 'The library smelled of old paper and floor polish, and the clock ticked louder than anyone dared to speak.',
+  sea: 'From the ferry the island looked tiny, but by sunset we had walked for hours and still not found the other side.',
+  plan: 'The plan was simple: leave early, beat the traffic, and be home for dinner. We left at noon and missed all three.',
+  robot: 'The little robot swept the whole kitchen, bumped into the wall, thought about it, and swept the kitchen again.',
+  guitar: 'She learned three chords over the weekend and played them all summer, slightly faster each time.',
+  window: 'Someone across the street practises piano at night, always the same song, always stopping at the same hard part.',
+  race: 'The hardest part of any race is the middle, where the start is forgotten and the finish is still a rumour.',
+  letter: 'I found an old letter in a library book, addressed to nobody, signed by someone who hoped it would travel.',
+  market: 'By six the market was awake: knives on boards, ice in buckets, and a radio playing songs from another decade.',
+  snow: 'It snowed all night without a sound, and in the morning the whole street had forgotten where the road was.',
+  toast: 'There are two kinds of toast, not ready and too late, and the toaster will never tell you which is coming.',
+  bridge: 'Halfway across the bridge the fog closed in, and for a minute there was no city at all, only footsteps.',
+  sunday: 'Sunday moves slowly until about four, then it picks up its things and leaves without saying goodbye.',
+};

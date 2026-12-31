@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type Racer Ghost</title>
+  <meta name="description" content="A typing race against a replay of your own best run, or a friend's.">
+  <meta name="theme-color" content="#dcdfeb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Type Racer Ghost">
+  <meta property="og:description" content="A typing race against a replay of your own best run, or a friend's.">
+  <meta property="og:url" content="https://williamchan24.github.io/typeracerghost/">
+  <meta property="og:image" content="https://williamchan24.github.io/typeracerghost/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small white ghost chasing an orange cursor along a line of text">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="ghost.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4c694f70">
+  <script type="importmap">
+  { "imports": {
+    "./race.js": "./race.js?v=4c694f70",
+    "./link.js": "./link.js?v=4c694f70",
+    "./passages.js": "./passages.js?v=4c694f70"
+  } }
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Type Racer Ghost</h1>
+      <p id="rival"></p>
+    </header>
+
+    <div class="track" id="track">
+      <p id="text"></p>
+      <input id="input" aria-label="Type the passage here" aria-describedby="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+
+    <div class="status">
+      <p id="say" role="status"></p>
+      <p id="stats"></p>
+    </div>
+    <div class="actions">
+      <button class="main" id="again" type="button">Restart</button>
+      <button id="next" type="button">New passage</button>
+      <button id="open" type="button" hidden>Challenge a friend</button>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form">
+      <h2 id="dialog-title">Challenge a friend</h2>
+      <p id="offer"></p>
+      <label>Your name (optional) <input id="name" maxlength="20" autocomplete="given-name"></label>
+      <label>Send this link <input id="link" readonly></label>
+      <div class="actions">
+        <button class="main" id="copy" type="button">Copy link</button>
+        <a id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button id="close" type="button">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js?v=4c694f70"></script>
+</body>
+</html>
