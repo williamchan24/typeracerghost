@@ -4,7 +4,7 @@ import { encodeRun, decodeRun, cleanName, MAX_NAME } from '../link.js';
 import { practiceRun } from '../race.js';
 import { passages } from '../passages.js';
 
-const run = practiceRun(passages.train);
+const run = practiceRun(passages.train, 40);
 
 test('a run and a name survive the trip through a link', () => {
   for (const name of ['William', '', '茶 🥮', "O'Neil <b>"]) {

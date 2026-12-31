@@ -1,5 +1,5 @@
 import { passages } from './passages.js';
-import { wpm, accuracy, practiceRun, lettersAt, isRun, newLetters } from './race.js';
+import { LEVELS, wpm, accuracy, practiceRun, lettersAt, isRun, newLetters } from './race.js';
 import { encodeRun, decodeRun, cleanName } from './link.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,6 +12,8 @@ const saved = (() => {
   try { return JSON.parse(localStorage.getItem('type-racer-ghost')) ?? {}; } catch { return {}; }
 })();
 saved.best ??= {};
+if (!Object.hasOwn(LEVELS, saved.level)) saved.level = 'medium';
+saved.useBest ??= true; // race your best run when there is one, or the practice ghost at `level`
 const save = () => { try { localStorage.setItem('type-racer-ghost', JSON.stringify(saved)); } catch { /* storage is blocked */ } };
 const bestRun = (key) => (isRun(saved.best[key], passages[key]) ? saved.best[key] : null);
 
@@ -23,8 +25,8 @@ function newRace() {
   const own = bestRun(key);
   const rival = friend
     ? { run: friend.run, label: friend.name ? `${friend.name}'s ghost` : "Your friend's ghost", name: friend.name || 'your friend' }
-    : own ? { run: own, label: 'Your best run', name: 'your ghost' }
-    : { run: practiceRun(passages[key]), label: 'Practice ghost', name: 'the ghost' };
+    : own && saved.useBest ? { run: own, label: 'Your best run', name: 'your ghost' }
+    : { run: practiceRun(passages[key], LEVELS[saved.level]), label: `${saved.level[0].toUpperCase()}${saved.level.slice(1)} ghost`, name: 'the ghost' };
   race = { rival, run: [], misses: 0, start: null, haunted: 0, typed: '' };
 
   const letters = [...passages[key]].map((letter) => Object.assign(document.createElement('span'), { textContent: letter }));
@@ -40,6 +42,12 @@ function newRace() {
   $('stats').textContent = '';
   $('again').textContent = 'Restart';
   $('open').hidden = !own;
+  $('levels').hidden = !!friend; // a challenge is always against the friend
+  for (const button of $('levels').children) {
+    const { ghost: choice } = button.dataset;
+    button.setAttribute('aria-pressed', choice === (own && saved.useBest ? 'best' : saved.level));
+    if (choice === 'best') button.hidden = !own;
+  }
   input.value = '';
   draw();
   input.focus({ preventScroll: true });
@@ -126,7 +134,8 @@ function finish() {
     saved.best[key] = run;
     save();
   }
-  $('again').textContent = better && !friend ? 'Race your new ghost' : 'Race again';
+  race.newBest = better && !friend;
+  $('again').textContent = race.newBest ? 'Race your new ghost' : 'Race again';
   $('open').hidden = !bestRun(key);
 }
 
@@ -145,7 +154,17 @@ window.addEventListener('keydown', (e) => {
 });
 new ResizeObserver(() => draw()).observe(text);
 
-$('again').onclick = newRace;
+$('again').onclick = () => {
+  if (race.newBest) chooseGhost('best');
+  else newRace();
+};
+function chooseGhost(choice) {
+  saved.useBest = choice === 'best';
+  if (!saved.useBest) saved.level = choice;
+  save();
+  newRace();
+}
+for (const button of $('levels').children) button.onclick = () => chooseGhost(button.dataset.ghost);
 $('next').onclick = () => {
   const others = keys.filter((other) => other !== key);
   key = others[Math.floor(Math.random() * others.length)];

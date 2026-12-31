@@ -14,8 +14,13 @@ h1 { margin: 0; font-size: 20px; }
 h2 { margin: 0; font-size: 20px; }
 #rival { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
 
+.levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0 -12px; }
+.levels button { padding: 6px 12px; border-color: transparent; color: var(--soft); }
+.levels button:hover { color: var(--ink); border-color: transparent; }
+.levels button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+
 /* The passage is the track */
-.track { position: relative; margin: 36px 0 24px; border-radius: 8px; }
+.track { position: relative; margin: 40px 0 24px; border-radius: 8px; }
 #text {
   position: relative; margin: 0; color: var(--soft);
   font: 500 clamp(20px, 3.3vw, 29px)/2.5 ui-monospace, "Cascadia Code", Consolas, Menlo, "DejaVu Sans Mono", monospace;

@@ -1,18 +1,18 @@
 // The rules of a race. A run is a list of times: run[i] is how many milliseconds
 // after the first letter the letter at i was typed. That is all a ghost needs.
-export const PRACTICE_WPM = 40;
+export const LEVELS = { slow: 25, medium: 40, fast: 70 }; // practice ghost speeds, in words per minute
 
 // Five letters count as one word, which is the usual way to measure typing speed.
 export const wpm = (letters, ms) => (ms > 0 ? Math.round(letters / 5 / (ms / 60000)) : 0);
 
 export const accuracy = (letters, misses) => Math.floor((letters / (letters + misses)) * 100);
 
-// A made-up run, so there is someone to race before you have a run of your own.
+// A made-up run, so there is a ghost to race at any speed.
 // The gaps between letters vary a little, to look like a person typing.
-export function practiceRun(text) {
+export function practiceRun(text, speed) {
   const gaps = [...text].map((c, i) => (i ? 0.7 + 0.6 * Math.abs(Math.sin(i * 2.7)) + (c === ' ' ? 0.4 : 0) : 0));
   const total = gaps.reduce((a, b) => a + b, 0);
-  const finish = (text.length / 5 / PRACTICE_WPM) * 60000;
+  const finish = (text.length / 5 / speed) * 60000;
   let sum = 0;
   return gaps.map((gap) => Math.round(((sum += gap) / total) * finish));
 }

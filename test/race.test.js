@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wpm, accuracy, practiceRun, lettersAt, isRun, newLetters, PRACTICE_WPM } from '../race.js';
+import { wpm, accuracy, practiceRun, lettersAt, isRun, newLetters, LEVELS } from '../race.js';
 import { passages } from '../passages.js';
 
 test('measures speed and accuracy', () => {
@@ -10,11 +10,13 @@ test('measures speed and accuracy', () => {
   assert.equal(accuracy(400, 1), 99); // never rounds up to a perfect score
 });
 
-test('the practice ghost is a proper run at the promised speed on every passage', () => {
+test('the practice ghost is a proper run at the right speed, on every level and passage', () => {
   for (const [key, text] of Object.entries(passages)) {
-    const run = practiceRun(text);
-    assert.ok(isRun(run, text), key);
-    assert.equal(wpm(text.length, run.at(-1)), PRACTICE_WPM, key);
+    for (const speed of Object.values(LEVELS)) {
+      const run = practiceRun(text, speed);
+      assert.ok(isRun(run, text), key);
+      assert.equal(wpm(text.length, run.at(-1)), speed, key);
+    }
   }
 });
 

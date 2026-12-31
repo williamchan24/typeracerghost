@@ -16,12 +16,12 @@
   <meta property="og:image:alt" content="A small white ghost chasing an orange cursor along a line of text">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="ghost.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4c694f70">
+  <link rel="stylesheet" href="style.css?v=842fbec5">
   <script type="importmap">
   { "imports": {
-    "./race.js": "./race.js?v=4c694f70",
-    "./link.js": "./link.js?v=4c694f70",
-    "./passages.js": "./passages.js?v=4c694f70"
+    "./race.js": "./race.js?v=842fbec5",
+    "./link.js": "./link.js?v=842fbec5",
+    "./passages.js": "./passages.js?v=842fbec5"
   } }
   </script>
 </head>
@@ -31,6 +31,12 @@
       <h1>Type Racer Ghost</h1>
       <p id="rival"></p>
     </header>
+    <div class="levels" id="levels" role="group" aria-label="Choose a ghost">
+      <button type="button" data-ghost="slow">Slow</button>
+      <button type="button" data-ghost="medium">Medium</button>
+      <button type="button" data-ghost="fast">Fast</button>
+      <button type="button" data-ghost="best">Your best</button>
+    </div>
 
     <div class="track" id="track">
       <p id="text"></p>
@@ -61,6 +67,6 @@
       </div>
     </form>
   </dialog>
-  <script type="module" src="app.js?v=4c694f70"></script>
+  <script type="module" src="app.js?v=842fbec5"></script>
 </body>
 </html>

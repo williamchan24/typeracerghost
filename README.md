@@ -9,7 +9,16 @@ A typing race against a replay of your own best run. Plain HTML, CSS and JavaScr
 ## Play
 Start typing the passage. You're the orange cursor, and the ghost moves along the same words. You have to type the right letter to move on.
 
-Your first race on a passage is against a practice ghost at 40 wpm. After that you race your own best run, letter by letter, with the same rhythm and pauses. Best runs are saved in your browser.
+Pick a ghost to race:
+
+| Ghost | Speed |
+|---|---|
+| Slow | 25 wpm |
+| Medium | 40 wpm |
+| Fast | 70 wpm |
+| Your best | Your own fastest run on that passage, replayed letter by letter |
+
+**Your best** appears once you have finished a passage. Best runs and your choice of ghost are saved in your browser.
 
 Press **Esc** to restart.
 
